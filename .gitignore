@@ -2,4 +2,7 @@ data/*
 !data/*.zip
 music-genre-venv/
 __pycache__/
-**/.DS_Store
+**/.DS_Store.venv/
+.pytest_cache/
+.ruff_cache/
+.artifacts/
