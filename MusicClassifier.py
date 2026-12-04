@@ -1,5 +1,6 @@
 import torch.nn as nn
 
+
 # Define a simple neural network
 class MusicClassifier(nn.Module):
     def __init__(self, input_size, hidden_size, num_classes, activation=nn.ReLU()):
@@ -13,5 +14,3 @@ class MusicClassifier(nn.Module):
         x = self.activation(x)
         x = self.fc2(x)
         return x
-    
-    
