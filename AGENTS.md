@@ -13,7 +13,7 @@ Librosa feature exploration and a small PyTorch genre classifier trained on the 
 | `make test` | `pytest` (`tests/`, synthetic data only) |
 | `make verify` | lint + typecheck + test; CI runs it on every PR and push to `main` |
 
-No `dev` or `services`: nothing to serve. Notebooks run on the `.venv` kernel and need the FMA dataset under `data/` (gitignored).
+No `dev` or `services`: nothing to serve. To run a notebook, pick `.venv/bin/python` as its kernel (ipykernel is installed) and put the FMA dataset under `data/` (gitignored).
 
 ## Environment
 
@@ -24,7 +24,7 @@ No `dev` or `services`: nothing to serve. Notebooks run on the `.venv` kernel an
 
 - `*.ipynb` is excluded from Ruff: the notebooks hold executed results, and editing their code without re-running them on the FMA dataset would desync code from outputs. Outputs stay committed for the same reason (no `nbstripout`).
 - `fma_utils.py` is a verbatim copy of `utils.py` from [mdeff/fma](https://github.com/mdeff/fma). Ruff excludes it and Pyright ignores its diagnostics. Edit it only to resync with upstream.
-- Pyright runs in standard mode. List new modules under `[tool.pyright] strict` in `pyproject.toml`.
+- Pyright runs in standard mode. List new modules under `[tool.pyright] strict` in `pyproject.toml`. Tests stay in standard mode: they call the unannotated modules, so strict would only flag Unknown types from them.
 
 <!-- dev-home:standards:start -->
 <!-- Managed by dev-home sync-standards.sh. Edit repo-rules.md in dev-home, not here. -->
