@@ -34,9 +34,8 @@ dev = [
 ]
 
 [tool.ruff]
-# Notebooks hold executed results; editing their code without re-running them (needs the FMA dataset) would desync code from outputs.
-# fma_utils.py is a verbatim copy of utils.py from github.com/mdeff/fma; keep it identical to upstream.
-extend-exclude = [".claude", "*.ipynb", "fma_utils.py"]
+# Why these are excluded: AGENTS.md, "Lint and typecheck scope".
+extend-exclude = ["*.ipynb", "fma_utils.py"]
 
 [tool.ruff.lint.flake8-bugbear]
 # Stateless, so sharing one instance as a default argument is safe.

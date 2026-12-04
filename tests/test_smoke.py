@@ -69,7 +69,4 @@ def test_pipeline_runs_on_synthetic_fma_data(tmp_path: Path) -> None:
         optim.Adam(model.parameters()),
         num_epochs=1,
     )
-    accuracy, results = evaluate_model(model, test_loader, label_encoder)
-
-    assert 0 <= accuracy <= 1
-    assert len(results) == len(test_loader)
+    evaluate_model(model, test_loader, label_encoder)

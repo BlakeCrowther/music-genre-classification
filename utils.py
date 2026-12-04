@@ -121,6 +121,7 @@ def train_model(model, train_loader, criterion, optimizer, num_epochs):
             # Backward pass and optimization
             loss.backward()
             optimizer.step()
+        # loss is unbound only when train_loader is empty.
         print(f"Epoch {epoch + 1}/{num_epochs}, Loss: {loss.item()}")  # pyright: ignore[reportPossiblyUnboundVariable]
     return model
 
