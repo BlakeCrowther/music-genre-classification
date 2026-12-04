@@ -1,25 +1,25 @@
 import pandas as pd
 import torch
-from torch.utils.data import DataLoader
 from sklearn.preprocessing import StandardScaler
-from sklearn.preprocessing import LabelEncoder
+from torch.utils.data import DataLoader
 
 from MusicClassifier import MusicClassifier
 from MusicDataset import MusicDataset
 
+
 def get_splits(size, tracks, features, training_features):
-    set_size_mask = tracks['set', 'subset'] <= size
-    
-    train = tracks['set', 'split'] == 'training'
-    val = tracks['set', 'split'] == 'validation'
-    test = tracks['set', 'split'] == 'test'
-    
+    set_size_mask = tracks["set", "subset"] <= size
+
+    train = tracks["set", "split"] == "training"
+    test = tracks["set", "split"] == "test"
+
     X_train = features.loc[set_size_mask & train, training_features]
     X_test = features.loc[set_size_mask & test, training_features]
-    y_train = tracks.loc[set_size_mask & train, ('track', 'genre_top')]
-    y_test = tracks.loc[set_size_mask & test, ('track', 'genre_top')]
-    
+    y_train = tracks.loc[set_size_mask & train, ("track", "genre_top")]
+    y_test = tracks.loc[set_size_mask & test, ("track", "genre_top")]
+
     return X_train, X_test, y_train, y_test
+
 
 def preprocess_splits(X_train, X_test, y_train, y_test, label_encoder):
     """
@@ -49,10 +49,13 @@ def preprocess_splits(X_train, X_test, y_train, y_test, label_encoder):
     # Convert the encoded labels to PyTorch tensors
     y_train_tensor = torch.tensor(y_train_encoded)
     y_test_tensor = torch.tensor(y_test_encoded)
-    
+
     return X_train_tensor, X_test_tensor, y_train_tensor, y_test_tensor
 
-def get_data_loaders(X_train_tensor, X_test_tensor, y_train_tensor, y_test_tensor, batch_size=32):
+
+def get_data_loaders(
+    X_train_tensor, X_test_tensor, y_train_tensor, y_test_tensor, batch_size=32
+):
     """
     Creates data loaders for the training and test sets.
 
@@ -71,8 +74,9 @@ def get_data_loaders(X_train_tensor, X_test_tensor, y_train_tensor, y_test_tenso
     # Create data loaders
     train_loader = DataLoader(train_set, batch_size=batch_size, shuffle=True)
     test_loader = DataLoader(test_set, batch_size=batch_size, shuffle=False)
-    
+
     return train_loader, test_loader
+
 
 def create_model(input_size, hidden_size, num_classes):
     """
@@ -86,8 +90,11 @@ def create_model(input_size, hidden_size, num_classes):
     Returns:
     model: A new instance of the MusicClassifier model.
     """
-    model = MusicClassifier(input_size=input_size, hidden_size=hidden_size, num_classes=num_classes)
+    model = MusicClassifier(
+        input_size=input_size, hidden_size=hidden_size, num_classes=num_classes
+    )
     return model
+
 
 def train_model(model, train_loader, criterion, optimizer, num_epochs):
     """
@@ -114,8 +121,10 @@ def train_model(model, train_loader, criterion, optimizer, num_epochs):
             # Backward pass and optimization
             loss.backward()
             optimizer.step()
-        print(f"Epoch {epoch+1}/{num_epochs}, Loss: {loss.item()}")
+        # loss is unbound only when train_loader is empty.
+        print(f"Epoch {epoch + 1}/{num_epochs}, Loss: {loss.item()}")  # pyright: ignore[reportPossiblyUnboundVariable]
     return model
+
 
 def evaluate_model(model, dataloader, label_encoder):
     """
@@ -135,7 +144,7 @@ def evaluate_model(model, dataloader, label_encoder):
     total = 0
     correct = 0
     # Initialize a DataFrame to store the true and predicted labels for each batch
-    results = pd.DataFrame(columns=['Index', 'True Labels', 'Predicted Labels'])
+    results = pd.DataFrame(columns=["Index", "True Labels", "Predicted Labels"])
     # Iterate over the data loader
     for i, (inputs, labels) in enumerate(dataloader):
         # Forward pass
@@ -149,7 +158,7 @@ def evaluate_model(model, dataloader, label_encoder):
         # Update the total number of labels and the number of correct predictions
         total += labels.size(0)
         correct += (predicted == labels).sum().item()
-    # Compute the accuracy of the model    
+    # Compute the accuracy of the model
     accuracy = correct / total
-    
+
     return accuracy, results

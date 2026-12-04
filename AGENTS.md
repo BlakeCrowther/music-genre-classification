@@ -1,5 +1,31 @@
 # music-genre-classification
 
+Librosa feature exploration and a small PyTorch genre classifier trained on the Free Music Archive (FMA). Python modules at the root, results in the notebooks.
+
+## Commands
+
+| Command | Runs |
+| --- | --- |
+| `make bootstrap` | `uv sync --locked`: Python 3.11 `.venv` with runtime and dev deps |
+| `make lint` | `ruff check`, `ruff format --check`, `tools/check-doc-frontmatter` |
+| `make format` | `ruff check --fix`, `ruff format` |
+| `make typecheck` | `pyright` |
+| `make test` | `pytest` (`tests/`, synthetic data only) |
+| `make verify` | lint + typecheck + test; CI runs it on every PR and push to `main` |
+
+No `dev` or `services`: nothing to serve. To run a notebook, pick `.venv/bin/python` as its kernel (ipykernel is installed) and put the FMA dataset under `data/` (gitignored).
+
+## Environment
+
+- Dependencies live in `pyproject.toml` + `uv.lock`; add them with `uv add`. Direct deps are pinned to the versions the notebooks ran with (torch 2.1.2, numpy 1.26.2), which caps Python at 3.11.
+- Linux installs CPU-only torch from the PyTorch index (`[tool.uv.sources]`), so bootstrap skips the CUDA wheels.
+
+## Lint and typecheck scope
+
+- `*.ipynb` is excluded from Ruff: the notebooks hold executed results, and editing their code without re-running them on the FMA dataset would desync code from outputs. Outputs stay committed for the same reason (no `nbstripout`).
+- `fma_utils.py` is a verbatim copy of `utils.py` from [mdeff/fma](https://github.com/mdeff/fma). Ruff excludes it and Pyright ignores its diagnostics. Edit it only to resync with upstream.
+- Pyright runs in standard mode. List new modules under `[tool.pyright] strict` in `pyproject.toml`. Tests stay in standard mode: they call the unannotated modules, so strict would only flag Unknown types from them.
+
 <!-- dev-home:standards:start -->
 <!-- Managed by dev-home sync-standards.sh. Edit repo-rules.md in dev-home, not here. -->
 
