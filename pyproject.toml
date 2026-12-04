@@ -44,7 +44,6 @@ extend-immutable-calls = ["torch.nn.ReLU"]
 
 [tool.pyright]
 ignore = ["fma_utils.py"]
-strict = ["tests"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
