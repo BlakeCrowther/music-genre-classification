@@ -1,8 +1,7 @@
 import pandas as pd
 import torch
-from torch.utils.data import DataLoader
 from sklearn.preprocessing import StandardScaler
-from sklearn.preprocessing import LabelEncoder
+from torch.utils.data import DataLoader
 
 from MusicClassifier import MusicClassifier
 from MusicDataset import MusicDataset
@@ -12,7 +11,6 @@ def get_splits(size, tracks, features, training_features):
     set_size_mask = tracks["set", "subset"] <= size
 
     train = tracks["set", "split"] == "training"
-    val = tracks["set", "split"] == "validation"
     test = tracks["set", "split"] == "test"
 
     X_train = features.loc[set_size_mask & train, training_features]
@@ -123,7 +121,7 @@ def train_model(model, train_loader, criterion, optimizer, num_epochs):
             # Backward pass and optimization
             loss.backward()
             optimizer.step()
-        print(f"Epoch {epoch + 1}/{num_epochs}, Loss: {loss.item()}")
+        print(f"Epoch {epoch + 1}/{num_epochs}, Loss: {loss.item()}")  # pyright: ignore[reportPossiblyUnboundVariable]
     return model
 
 
